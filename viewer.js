@@ -272,7 +272,7 @@ class Viewer {
             // rows" - nothing is running there that day, so the whole
             // card collapses to a single centred "NO LIST", the same
             // treatment the weekend Waiting List box already gets.
-            const theatreHasStaff = !!(theatre.odp1 || theatre.odp2 || theatre.anaesthetist || theatre.surgeon);
+            const theatreHasStaff = !!(theatre.odp1 || theatre.odp2 || theatre.anaesthetist || theatre.surgeon || theatre.surgeon2);
 
             html += `
             <div class="card theatre-card">
@@ -288,7 +288,9 @@ class Viewer {
                     ? [theatre.odp1, theatre.odp2].filter(Boolean).map(n => `<span class="rota-row-line">${n}</span>`).join("")
                     : "—");
                 html += Viewer.rotaRow("Anaesthetist", theatre.anaesthetist || "—");
-                html += Viewer.rotaRow("Surgeon", theatre.surgeon || "—");
+                html += Viewer.rotaRow("Surgeon", [theatre.surgeon, theatre.surgeon2].filter(Boolean).length
+                    ? [theatre.surgeon, theatre.surgeon2].filter(Boolean).map(n => `<span class="rota-row-line">${n}</span>`).join("")
+                    : "—");
                 html += `</div>`;
             } else {
                 html += `

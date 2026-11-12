@@ -76,7 +76,11 @@ function buildViewerShape(week, flatData, theatres, cadexDays, nursingData) {
                     odp1: data[`${day}_${t.id}_odp1`] || "",
                     odp2: data[`${day}_${t.id}_odp2`] || "",
                     anaesthetist: data[`${day}_${t.id}_anaes`] || "",
+                    // Up to 2 surgeons per theatre on Cadence's nursing
+                    // rota - the first keeps its original unnumbered key,
+                    // "surgeon2" is the newer second slot.
                     surgeon: nd[`${day}_${t.id}_surgeon`] || "",
+                    surgeon2: nd[`${day}_${t.id}_surgeon2`] || "",
                     list: data[`${day}_${t.id}_list`] || ""
                 })),
                 support: {
