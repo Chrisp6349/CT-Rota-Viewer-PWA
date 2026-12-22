@@ -296,6 +296,10 @@ html[data-theme="dark"] .rota-row-extra { color: #93A1B1; }
 
 html[data-theme="dark"] .rota-card-body,
 html[data-theme="dark"] .rota-row { color: #E4E9EF; }
+/* Unlike the muted labels/extras above, the note is handover
+   information someone deliberately typed - give it the same
+   near-white as the name it sits under, not the dimmer muted tone. */
+html[data-theme="dark"] .rota-row-note { color: #E4E9EF; }
 html[data-theme="dark"] .rota-row { border-bottom-color: #2A3542; }
 
 html[data-theme="dark"] .daySection { border-top-color: #2A3542; }
