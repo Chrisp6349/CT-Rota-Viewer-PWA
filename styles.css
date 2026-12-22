@@ -493,6 +493,17 @@ main{
     color:var(--ink-soft);
     margin-top:2px;
 }
+/* A free-text note typed in Cadence alongside an SODP name - italic
+   rather than the bold uppercase .rota-row-extra treatment, so it
+   reads as an aside rather than another status tag. */
+.rota-row-note{
+    display:block;
+    font-size:11px;
+    font-weight:500;
+    font-style:italic;
+    color:var(--ink-soft);
+    margin:2px 0 6px;
+}
 
 /* The On Call box spans the full page width (not squeezed into a
    2-column card), so it has room to put the value back on the same

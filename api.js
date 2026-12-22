@@ -74,7 +74,9 @@ function buildViewerShape(week, flatData, theatres, cadexDays, nursingData) {
                 theatres: theatres.map(t => ({
                     theatre: t.name,
                     odp1: data[`${day}_${t.id}_odp1`] || "",
+                    odp1Note: data[`${day}_${t.id}_odp1_note`] || "",
                     odp2: data[`${day}_${t.id}_odp2`] || "",
+                    odp2Note: data[`${day}_${t.id}_odp2_note`] || "",
                     anaesthetist: data[`${day}_${t.id}_anaes`] || "",
                     // Up to 2 surgeons per theatre on Cadence's nursing
                     // rota - the first keeps its original unnumbered key,

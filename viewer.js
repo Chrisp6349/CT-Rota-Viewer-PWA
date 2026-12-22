@@ -132,6 +132,18 @@ class Viewer {
         return `<div class="rota-row"><span class="rota-row-label">${label}</span><span class="rota-row-value">${valueHtml}</span></div>`;
     }
 
+    // Everywhere else a staff name is inserted as-is (it's a pick from a
+    // fixed list in Cadence), but a note is free text someone typed -
+    // the only such field reaching this page - so it gets escaped before
+    // being dropped into the page.
+    static escapeHtml(text) {
+        return String(text)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
     // Builds the On Call box's rows, in the fixed order SODP,
     // Anaesthetist, Cardiac Surgeon, Thoracic Surgeon, CICU Anaesthetist
     // - always all five (four at the weekend), each with its own
@@ -283,9 +295,14 @@ class Viewer {
             `;
 
             if (theatreHasStaff) {
+                const sodpEntries = [
+                    { name: theatre.odp1, note: theatre.odp1Note },
+                    { name: theatre.odp2, note: theatre.odp2Note }
+                ].filter(e => e.name);
+
                 html += `<div class="rota-card-body">`;
-                html += Viewer.rotaRow("SODP", [theatre.odp1, theatre.odp2].filter(Boolean).length
-                    ? [theatre.odp1, theatre.odp2].filter(Boolean).map(n => `<span class="rota-row-line">${n}</span>`).join("")
+                html += Viewer.rotaRow("SODP", sodpEntries.length
+                    ? sodpEntries.map(e => `<span class="rota-row-line">${e.name}${e.note ? `<span class="rota-row-note">${Viewer.escapeHtml(e.note)}</span>` : ""}</span>`).join("")
                     : "—");
                 html += Viewer.rotaRow("Anaesthetist", theatre.anaesthetist || "—");
                 html += Viewer.rotaRow("Surgeon", [theatre.surgeon, theatre.surgeon2].filter(Boolean).length
